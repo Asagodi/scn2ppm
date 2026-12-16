@@ -466,6 +466,27 @@ _png = _out_paper.replace('.pdf', '.png')
 fig.savefig(_png, dpi=200, bbox_inches=ink_bbox(fig))
 print(f"Saved {_png}")
 
+# ─── panel (c) for the merged working-memory figure ──────────────────────
+# Size the label from the PDFs, not from figsize, because ink_bbox crops this
+# one hard: it lands at 275 pt wide against multistability_pair's 1136 pt. In
+# the merge the two are set at 0.360 and 0.605 of the text width, so this one
+# is magnified about 2.5 times more, and a label of 30 there matches 12 here.
+#
+# The label is placed on the SCENE's ink, not with panel_label. A 3-D axes
+# box is far larger than the projection inside it, so a title anchored to
+# the axes sits out at its top-left corner; ink_bbox then has to keep all
+# the empty space between that corner and the scene.
+_scene = ink_bbox(fig, pad=0.0)
+_lab = fig.text(_scene.x0 / fig.get_size_inches()[0],
+                _scene.y1 / fig.get_size_inches()[1] + 0.012,
+                r'$\mathbf{(c)}$' + '\\ ' + r'\textbf{RBYGYB orbit}',
+                fontsize=15, ha='left', va='bottom')
+_out_c = os.path.normpath(os.path.join(_here, '..', 'figures',
+                                       'simon_rbygyb_c.pdf'))
+fig.savefig(_out_c, dpi=300, bbox_inches=ink_bbox(fig))
+print(f"Saved {_out_c}")
+_lab.remove()
+
 # ─── add poster label and save poster version ────────────────────────────
 style.panel_label(ax, 'c', subtitle='RBYGYB orbit', fontsize=38, y=1.0)
 

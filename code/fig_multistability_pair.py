@@ -31,7 +31,10 @@ ORBIT_COL = {'A': '#F5F5F5', 'B': '#2C3E50'}
 DECAY_COL = '#7F8C8D'
 FAMILY_COL = '#111111'
 
-FS_BOUND, FS_NUM, FS_LEGEND, FS_PANEL = 30, 24, 25, 30
+# The two halves of Fig 5 enter the paper at very different scales (0.25
+# and 0.61), so sizes here are chosen for the PRINTED result: panel titles
+# at about 11 pt and the legend at about 9 pt, against a 12 pt body.
+FS_BOUND, FS_NUM, FS_LEGEND, FS_PANEL = 36, 30, 36, 44
 MS_DOT, MS_LEG = 34, 26
 LW_SPIKE, LW_DECAY, LW_BOUND = 4.0, 2.5, 3.0
 MUT_SPIKE, MUT_DECAY = 30, 26
