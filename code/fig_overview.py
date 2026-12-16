@@ -1,7 +1,7 @@
 """Figure 2: Overview of SCN dynamics (K=N=2), 6 panels on 2 rows.
 
 Panels:
-  (a) Geometry (converged orbit)
+  (a) Simulated orbit (where the simulation settles)
   (b) Theoretical orbit (eigenvector positions)
   (c) Cobweb of the first-return map F: B1 -> B1
   (d) Convergence to the limit cycle
@@ -21,6 +21,33 @@ from scn import (make_2d_system, step, eigenvector_orbit, first_return_B1,
 import style
 
 style.setup()
+
+# The figure is 15 in wide and goes into the paper at \textwidth, so every
+# size on it is scaled by about 0.43 on the page. These are chosen so that
+# the printed result matches Figure 3, which is 11.8 in wide at 18 pt.
+plt.rcParams.update({'font.size': 29, 'axes.labelsize': 31,
+                     'xtick.labelsize': 27, 'ytick.labelsize': 27,
+                     'legend.fontsize': 25})
+
+
+def _nice(v, _pos=None):
+    """Tick labels without padded zeros: 0, 0.5, 1 rather than 0.00, 0.50."""
+    return ('%g' % v)
+
+
+def bound_labels(ax):
+    """Name the two bounds on the lines themselves.
+
+    At this size a legend box costs more of the panel than the orbit it
+    sits next to, so B_1 goes at the top of the steep bound and B_2 at the
+    right end of the shallow one, both in their own colour.
+    """
+    c1, c2 = style.NEURON_COLORS[:2]
+    ax.text(0.47, 1.97, r'$\mathcal{B}_1$', color=c1, fontweight='bold',
+            ha='right', va='top')
+    ax.text(-0.21, 0.44, r'$\mathcal{B}_2$', color=c2, fontweight='bold',
+            ha='left', va='top')
+
 
 # ── Parameters ──
 # Matches interactive reference media/check/devil_slider.html on alpha_1=1
@@ -46,7 +73,7 @@ axes = axes.flatten()
 
 # Consistent panel labels via style.panel_label — bold "(letter)", upper-left
 PANEL_LETTERS = list('abcdef')
-PANEL_SUBTITLES = ['Geometry', 'Eigenvector orbit', 'Cobweb',
+PANEL_SUBTITLES = ['Simulated orbit', 'Eigenvector orbit', 'Cobweb',
                     'Convergence', r"Devil's staircase", 'Firing counts']
 for _ax, _l, _s in zip(axes, PANEL_LETTERS, PANEL_SUBTITLES):
     style.panel_label(_ax, _l, subtitle=_s, fontsize=30, y=1.02)
@@ -64,9 +91,12 @@ for i, (col, lbl) in enumerate(zip(style.NEURON_COLORS[:2],
                 arrowprops=dict(arrowstyle='->', color=col, lw=2.0))
     off = 0.12 * e.ravel()
     _tx = foot[0]+0.4*d[0]+off[0]
-    _ty = 0.3 if i == 0 else foot[1]+0.4*d[1]+off[1]
+    # B_2 passes just above D_1's label, so that one hangs below its anchor
+    # rather than growing up off a baseline as the font size changes
+    _ty = 0.33 if i == 0 else foot[1]+0.4*d[1]+off[1]
     ax.text(_tx, _ty, f'$\\mathbf{{D}}_{i+1}$',
-            fontsize=15, color=col, fontweight='bold')
+            fontsize=28, color=col, fontweight='bold',
+            va='top' if i == 0 else 'baseline')
 
 xi_k, bi_k = xi_star.copy(), WORD[0]
 _spike_dots = []   # (position, color) — plotted last so they sit ON the bound
@@ -94,9 +124,7 @@ ax.set_xlim(-0.25, 2); ax.set_ylim(-0.25, 2)
 ax.set_xticks([0, 1, 2]); ax.set_yticks([0, 1, 2])
 ax.set_xlabel('$y_1$'); ax.set_ylabel('$y_2$')
 ax.set_aspect('equal')
-leg = ax.legend(fontsize=13, loc='upper left', framealpha=0.85)
-for txt, col in zip(leg.get_texts(), style.NEURON_COLORS[:2]):
-    txt.set_color(col); txt.set_fontweight('bold')
+bound_labels(ax)
 
 
 # ═══ (b) Theory orbit points ═══
@@ -129,9 +157,7 @@ ax.set_xlim(-0.25, 2); ax.set_ylim(-0.25, 2)
 ax.set_xticks([0, 1, 2]); ax.set_yticks([0, 1, 2])
 ax.set_xlabel('$y_1$'); ax.set_ylabel('$y_2$')
 ax.set_aspect('equal')
-leg = ax.legend(fontsize=13, loc='upper left', framealpha=0.85)
-for txt, col in zip(leg.get_texts(), style.NEURON_COLORS[:2]):
-    txt.set_color(col); txt.set_fontweight('bold')
+bound_labels(ax)
 
 
 # ═══ (c) Cobweb ═══
@@ -166,23 +192,22 @@ for i in range(len(cx)-1):
     ax.plot([cx[i], cx[i+1]], [cy[i], cy[i+1]],
             color='#B78B27', lw=0.7, alpha=0.15+0.7*t)
 
-from matplotlib.lines import Line2D as _L2D
-cobweb_handle = _L2D([0], [0], color='#B78B27', lw=1.2, label='Cobweb')
+# The two branches are named on themselves: a three-entry legend at this
+# size covers the cobweb it is meant to explain. Which branch is the cross
+# and which the self map goes in the caption.
+# Offsetting from the curve put the cross label on the curve, because the
+# branch climbs faster than the offset. These are the free corners either
+# side of it: above-left of the cross branch, below-right of the self one.
+for _x, _y, _ha, _col, _nm in (
+        (-0.18, 0.80, 'left', style.COLORS['green'], 'cross'),
+        (0.97, 0.30, 'right', style.COLORS['dark'], 'self')):
+    ax.text(_x, _y, _nm, color=_col, ha=_ha, va='center', zorder=20)
 
 ax.set_xlabel('$\\xi_n$'); ax.set_ylabel('$F(\\xi_n)$')
 ax.set_xlim(-0.2, 1.0); ax.set_ylim(-0.2, 1.0)
-ax.set_xticks([0, 0.5, 1.0]); ax.set_yticks([0, 0.5, 1.0])
+ax.set_xticks([0, 1]); ax.set_yticks([0, 1])
+ax.xaxis.set_major_formatter(_nice); ax.yaxis.set_major_formatter(_nice)
 ax.set_aspect('equal')
-h, l = ax.get_legend_handles_labels()
-h.append(cobweb_handle); l.append('Cobweb')
-leg = ax.legend(h, l, fontsize=13, loc='lower right',
-                bbox_to_anchor=(1.03, 0.0), borderaxespad=0.0,
-                framealpha=1.0, facecolor='white', edgecolor='#bbb',
-                fancybox=False)
-leg.set_zorder(100)   # sit on top of the cobweb
-legend_colors = [style.COLORS['green'], style.COLORS['dark'], '#B78B27']
-for txt, col in zip(leg.get_texts(), legend_colors):
-    txt.set_color(col); txt.set_fontweight('bold')
 
 
 # ═══ (d) Convergence to limit cycle ═══
@@ -205,15 +230,15 @@ converging = np.array(converging)
 steps = np.arange(n_steps)
 ax.fill_between(steps, np.percentile(converging, 5, axis=0),
                 np.percentile(converging, 95, axis=0),
-                color=style.COLORS['accent'], alpha=0.12, label='5-95th pctl.')
+                color=style.COLORS['accent'], alpha=0.12, label='5-95')
 ax.fill_between(steps, np.percentile(converging, 25, axis=0),
                 np.percentile(converging, 75, axis=0),
-                color=style.COLORS['accent'], alpha=0.25, label='25-75th pctl.')
+                color=style.COLORS['accent'], alpha=0.25, label='25-75')
 # Median (robust to log-space skew of positive iid perturbations; arithmetic
 # mean lies above the geometric mean by Var(log C)/2 and bends the curve).
 med_dist = np.median(converging, axis=0)
 ax.plot(steps, med_dist, color=style.COLORS['accent'],
-        lw=1.5, label='Median')
+        lw=1.5, label='median')
 # Theoretical slope is asymptotic; anchor the dashed line to the median at
 # the start of the linear-regime window (after 2 cycles of nonlinear
 # alignment onto u_2) so slopes — not the transient amplitude — are compared.
@@ -223,8 +248,18 @@ ax.plot(steps, med_dist[anchor] * ratio**((steps - anchor)/p),
         label=r'$|\mu_2/\mu_1|^{n/L}$')
 ax.set_yscale('log')
 ax.set_xlabel('Step $n$'); ax.set_ylabel('Dist. to limit cycle')
-ax.set_xlim(0, n_steps); ax.set_ylim(1e-16, 1e1)
-ax.legend(fontsize=13, loc='lower left', framealpha=0.85)
+# headroom at the top so the legend clears the curve rather than being
+# squeezed into two columns that run off the left of the panel
+ax.set_xlim(0, n_steps); ax.set_ylim(1e-16, 1e5)
+ax.set_yticks([1e-15, 1e-10, 1e-5, 1e0])
+# The predicted-rate entry is the widest, and at the top it reached down
+# into the curve, so it sits on its own at the bottom of the panel.
+_h, _l = ax.get_legend_handles_labels()
+_top = ax.legend(_h[:3], _l[:3], fontsize=25, loc='upper right',
+                 frameon=False, handletextpad=0.4, borderaxespad=0.2)
+ax.add_artist(_top)
+ax.legend(_h[3:], _l[3:], fontsize=25, loc='lower left', frameon=False,
+          handletextpad=0.4, borderaxespad=0.2)
 
 
 # ═══ (e) Devil's staircase ═══ (needs a2_range + rho_vals for panel f too)
@@ -284,8 +319,9 @@ while i < len(rho_vals):
     else:
         i += 1
 
-ax.plot(a2_range, rho_vals, color=style.COLORS['accent'], lw=1.0,
-        label=r'$\rho(\alpha_2)$')
+# unlabelled: the y-axis already names it, and two legend entries is all
+# this panel has room for
+ax.plot(a2_range, rho_vals, color=style.COLORS['accent'], lw=1.0)
 
 plateaus = {}
 for a2_, rho in zip(a2_range, rho_vals):
@@ -296,19 +332,22 @@ for a2_, rho in zip(a2_range, rho_vals):
 plateau_label_added = False
 for info in plateaus.values():
     ax.plot(np.mean(info['vals']), info['rho'], 'o',
-            color=style.COLORS['purple'], ms=2, alpha=0.6, zorder=5,
-            label='Rational locks' if not plateau_label_added else None)
+            color=style.COLORS['purple'], ms=6, alpha=0.75, zorder=5,
+            label='rational locks' if not plateau_label_added else None)
     plateau_label_added = True
 
-ax.plot(A2, 2/7, '*', color=style.COLORS['red'], ms=12,
-        markeredgecolor='k', markeredgewidth=0.5, zorder=10,
-        label=r'Example $\rho=2/7$')
+# the same down-triangle Figure 3 uses to point at the case drawn elsewhere
+ax.plot(A2, 2/7, ls='none', marker='v', color=style.COLORS['red'], ms=14,
+        markeredgecolor='white', markeredgewidth=1.0, zorder=10,
+        label=r'$\rho=2/7$')
 ax.set_xlabel(r'Drive $\alpha_2$'); ax.set_ylabel(r'Firing ratio $\rho$')
 ax.set_xlim(0.25, 1); ax.set_ylim(-0.02, 0.55)
-ax.set_xticks([0.25, 0.5, 0.75, 1]); ax.set_yticks([0, 0.25, 0.5])
-leg = ax.legend(fontsize=13, loc='lower right', framealpha=0.85)
-legend_colors = [style.COLORS['accent'], style.COLORS['purple'], style.COLORS['red']]
-for txt, col in zip(leg.get_texts(), legend_colors):
+ax.set_xticks([0.5, 1]); ax.set_yticks([0, 0.25, 0.5])
+ax.xaxis.set_major_formatter(_nice); ax.yaxis.set_major_formatter(_nice)
+leg = ax.legend(fontsize=25, loc='lower right', frameon=False,
+                handletextpad=0.4, borderaxespad=0.2)
+for txt, col in zip(leg.get_texts(),
+                    [style.COLORS['purple'], style.COLORS['red']]):
     txt.set_color(col); txt.set_fontweight('bold')
 
 
@@ -348,21 +387,32 @@ n2_vals = rho_vals * period_clean
 n1_vals = (1 - rho_vals) * period_clean
 
 # Total period L (matches the HTML reference's "period L" curve, max ~ 40).
-ax.plot(a2_range, period_clean, color='#333333', lw=1.7,
-        label=r'Period $L=n_1+n_2$')
+# symbols only: the y-axis says what they count, so the words were costing
+# half the panel
+ax.plot(a2_range, period_clean, color='#333333', lw=1.7, label=r'$L$')
 ax.plot(a2_range, n1_vals, color=style.NEURON_COLORS[0], lw=1.3, alpha=0.85,
-        label=r'Neuron 1: $n_1$')
+        label=r'$n_1$')
 ax.plot(a2_range, n2_vals, color=style.NEURON_COLORS[1], lw=1.3, alpha=0.85,
-        label=r'Neuron 2: $n_2$')
+        label=r'$n_2$')
 ax.axvline(A2, color=style.COLORS['red'], ls=':', lw=1.0, alpha=0.7)
 ax.set_xlabel(r'Drive $\alpha_2$')
-ax.set_ylabel('Spikes per return period')
+ax.set_ylabel('Spikes per period')
 ax.set_xlim(0.25, 1)
-ax.set_ylim(0, 40)
-ax.set_xticks([0.25, 0.5, 0.75, 1])
+ax.set_ylim(0, 47)
+ax.set_xticks([0.5, 1])
+ax.xaxis.set_major_formatter(_nice)
 ax.set_yticks([0, 20, 40])
-leg = ax.legend(fontsize=13, loc='upper left', framealpha=0.85)
-_period_col = ['#333333'] + list(style.NEURON_COLORS[:2])
+# n_1 directly above n_2 in the right column, with L beside n_1. A legend
+# fills column by column, so the left column needs an empty second slot;
+# without it n_2 drops under L and the two counts end up diagonal.
+from matplotlib.lines import Line2D as _L2D
+_h, _l = ax.get_legend_handles_labels()
+_blank = _L2D([], [], linestyle='none')
+leg = ax.legend([_h[0], _blank, _h[1], _h[2]], [_l[0], '', _l[1], _l[2]],
+                fontsize=25, loc='upper left', frameon=False, ncol=2,
+                handletextpad=0.4, columnspacing=0.9, borderaxespad=0.2)
+_period_col = ['#333333', '#333333', style.NEURON_COLORS[0],
+               style.NEURON_COLORS[1]]
 for txt, col in zip(leg.get_texts(), _period_col):
     txt.set_color(col); txt.set_fontweight('bold')
 
@@ -379,7 +429,7 @@ print(f"Saved {_out}")
 # PAPER version: shrink panel labels to 18pt so they match Fig 4's other
 # subplots (fig_inverse_scaling, fig_margin_landscape_paper).
 for _ax, _l, _s in zip(axes, PANEL_LETTERS, PANEL_SUBTITLES):
-    style.panel_label(_ax, _l, subtitle=_s, fontsize=18, y=1.02)
+    style.panel_label(_ax, _l, subtitle=_s, fontsize=33, y=1.02)
 _out_paper = os.path.normpath(os.path.join(_here, '..', 'figures', 'scn_word_example_paper.pdf'))
 fig.savefig(_out_paper, dpi=300, bbox_inches='tight', pad_inches=0.02)
 print(f"Saved {_out_paper}")
