@@ -1,4 +1,8 @@
-\documentclass[border=2mm]{standalone}
+% GENERATED FILE -- do not edit by hand.
+% Written by derivation_tikz_gen.py; edit that and rerun it instead.
+% 12pt base: at \textwidth this figure is scaled to about 0.7, so 10pt text
+% would print at 7pt against a 12pt body.
+\documentclass[border=2mm,12pt]{standalone}
 % (was: \usepackage{mathptmx} -- Times; removed to use default CMU per paper)
 \usepackage{amsmath,amssymb,bm}
 \usepackage{tikz}
@@ -8,215 +12,238 @@
 \definecolor{bB}{HTML}{2980B9}
 \definecolor{gG}{HTML}{27AE60}
 \definecolor{nv}{HTML}{152B4A}
-\definecolor{ac}{HTML}{00008C}
+% The parts of the path no single neuron owns: the state after a spike and
+% the decay back onto a bound. Black, so that red and blue stay reserved
+% for the two neurons and whichever one acted.
+\definecolor{ac}{HTML}{000000}
 \definecolor{mu}{HTML}{AAAAAA}
 
 \newcommand{\vv}[1]{\mathbf{#1}}
 \newcommand{\DD}{\vv{D}}
+\newcommand{\EE}{\vv{E}}
+\newcommand{\FF}{\vv{F}}
 \newcommand{\yy}{\vv{y}}
 \newcommand{\xxi}{\boldsymbol{\xi}}
+\newcommand{\xx}{\vv{x}}
 
 \begin{document}
 \begin{tikzpicture}[>=Stealth, font=\small, scale=1.8]
 
-% Period-2 (i,j) orbit, theta=60°, alpha_i=alpha_j=0.5
-% In SHIFTED coords (B_i at y=0):
-%   Origin: (0, -0.5)
-%   B_i: y=0 horizontal
-%   B_j: y = 0.5 - 1.732 x  (crosses B_i at x=0.289)
-%   y on B_i: (0.463, 0)
-%   y+:       (0.463, 1.0)
-%   y'_j on B_j: (0.201, 0.151)  -- WINNER
-%   y'_i loser candidate on B_i: (0.154, 0)
-%   y'+: (1.067, 0.651)
-%   y'' = y on B_i: (0.463, 0)  -- PERIOD 2 CLOSES
+% (a) Voltages
+\begin{scope}[shift={(0.000,0.000)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(a) Voltages};
 
-% (a) Setup
-\begin{scope}[shift={(0,3.0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(a) Setup};
+  \draw[nv, line width=0.7pt] (-0.30,-0.45) -- (-0.30,0.95);
+  \draw[nv, line width=0.7pt] (-0.30,-0.45) -- (1.15,-0.45);
+  \node[nv, font=\scriptsize, left=1pt] at (-0.30,0.25) {$V$};
 
-  \draw[bR, line width=1.5pt] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\small, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
-  \draw[bB, line width=1.5pt] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\small, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
+  % threshold
+  \draw[mu, dashed, line width=0.7pt] (-0.30,0.812) -- (1.15,0.812);
+  \node[nv, font=\scriptsize, right=1pt] at (1.15,0.812) {$T$};
 
-  % Origin
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, left=2pt] at (0,-0.5) {$\vv{0}$};
+  \draw[bR, line width=1pt] plot coordinates {(-0.300,0.812) (-0.300,-0.335) (-0.289,-0.293) (-0.278,-0.252) (-0.267,-0.212) (-0.256,-0.172) (-0.245,-0.134) (-0.234,-0.097) (-0.222,-0.060) (-0.211,-0.025) (-0.200,0.010) (-0.189,0.044) (-0.178,0.077) (-0.167,0.109) (-0.156,0.140) (-0.145,0.171) (-0.134,0.201) (-0.123,0.230) (-0.112,0.259) (-0.101,0.287) (-0.090,0.314) (-0.078,0.341) (-0.067,0.367) (-0.056,0.392) (-0.045,0.417) (-0.034,0.441) (-0.023,0.464) (-0.012,0.487) (-0.012,0.487) (-0.012,0.275) (-0.001,0.303) (0.010,0.330) (0.021,0.356) (0.032,0.381) (0.043,0.406) (0.054,0.431) (0.066,0.454) (0.077,0.478) (0.088,0.500) (0.099,0.522) (0.110,0.544) (0.121,0.565) (0.132,0.586) (0.143,0.606) (0.154,0.625) (0.165,0.644) (0.176,0.663) (0.187,0.681) (0.198,0.699) (0.210,0.716) (0.221,0.733) (0.232,0.750) (0.243,0.766) (0.254,0.782) (0.265,0.797) (0.276,0.812) (0.276,0.812) (0.276,-0.335) (0.287,-0.293) (0.298,-0.252) (0.309,-0.212) (0.320,-0.172) (0.331,-0.134) (0.342,-0.097) (0.354,-0.060) (0.365,-0.025) (0.376,0.010) (0.387,0.044) (0.398,0.077) (0.409,0.109) (0.420,0.140) (0.431,0.171) (0.442,0.201) (0.453,0.230) (0.464,0.259) (0.475,0.287) (0.486,0.314) (0.498,0.341) (0.509,0.367) (0.520,0.392) (0.531,0.417) (0.542,0.441) (0.553,0.464) (0.564,0.487) (0.564,0.487) (0.564,0.275) (0.575,0.303) (0.586,0.330) (0.597,0.356) (0.608,0.381) (0.619,0.406) (0.630,0.431) (0.642,0.454) (0.653,0.478) (0.664,0.500) (0.675,0.522) (0.686,0.544) (0.697,0.565) (0.708,0.586) (0.719,0.606) (0.730,0.625) (0.741,0.644) (0.752,0.663) (0.763,0.681) (0.774,0.699) (0.786,0.716) (0.797,0.733) (0.808,0.750) (0.819,0.766) (0.830,0.782) (0.841,0.797) (0.852,0.812) (0.852,0.812) (0.852,-0.335) (0.863,-0.293) (0.874,-0.252) (0.885,-0.212) (0.896,-0.172) (0.907,-0.134) (0.918,-0.097) (0.930,-0.060) (0.941,-0.025) (0.952,0.010) (0.963,0.044) (0.974,0.077) (0.985,0.109) (0.996,0.140) (1.007,0.171) (1.018,0.201) (1.029,0.230) (1.040,0.259) (1.051,0.287) (1.062,0.314) (1.074,0.341) (1.085,0.367) (1.096,0.392) (1.107,0.417) (1.118,0.441) (1.129,0.464) (1.140,0.487) (1.140,0.487) (1.140,0.275)};
+  \draw[bB, line width=1pt] plot coordinates {(-0.300,0.487) (-0.300,0.275) (-0.289,0.303) (-0.278,0.330) (-0.267,0.356) (-0.256,0.381) (-0.245,0.406) (-0.234,0.431) (-0.222,0.454) (-0.211,0.478) (-0.200,0.500) (-0.189,0.522) (-0.178,0.544) (-0.167,0.565) (-0.156,0.586) (-0.145,0.606) (-0.134,0.625) (-0.123,0.644) (-0.112,0.663) (-0.101,0.681) (-0.090,0.699) (-0.078,0.716) (-0.067,0.733) (-0.056,0.750) (-0.045,0.766) (-0.034,0.782) (-0.023,0.797) (-0.012,0.812) (-0.012,0.812) (-0.012,-0.335) (-0.001,-0.293) (0.010,-0.252) (0.021,-0.212) (0.032,-0.172) (0.043,-0.134) (0.054,-0.097) (0.066,-0.060) (0.077,-0.025) (0.088,0.010) (0.099,0.044) (0.110,0.077) (0.121,0.109) (0.132,0.140) (0.143,0.171) (0.154,0.201) (0.165,0.230) (0.176,0.259) (0.187,0.287) (0.198,0.314) (0.210,0.341) (0.221,0.367) (0.232,0.392) (0.243,0.417) (0.254,0.441) (0.265,0.464) (0.276,0.487) (0.276,0.487) (0.276,0.275) (0.287,0.303) (0.298,0.330) (0.309,0.356) (0.320,0.381) (0.331,0.406) (0.342,0.431) (0.354,0.454) (0.365,0.478) (0.376,0.500) (0.387,0.522) (0.398,0.544) (0.409,0.565) (0.420,0.586) (0.431,0.606) (0.442,0.625) (0.453,0.644) (0.464,0.663) (0.475,0.681) (0.486,0.699) (0.498,0.716) (0.509,0.733) (0.520,0.750) (0.531,0.766) (0.542,0.782) (0.553,0.797) (0.564,0.812) (0.564,0.812) (0.564,-0.335) (0.575,-0.293) (0.586,-0.252) (0.597,-0.212) (0.608,-0.172) (0.619,-0.134) (0.630,-0.097) (0.642,-0.060) (0.653,-0.025) (0.664,0.010) (0.675,0.044) (0.686,0.077) (0.697,0.109) (0.708,0.140) (0.719,0.171) (0.730,0.201) (0.741,0.230) (0.752,0.259) (0.763,0.287) (0.774,0.314) (0.786,0.341) (0.797,0.367) (0.808,0.392) (0.819,0.417) (0.830,0.441) (0.841,0.464) (0.852,0.487) (0.852,0.487) (0.852,0.275) (0.863,0.303) (0.874,0.330) (0.885,0.356) (0.896,0.381) (0.907,0.406) (0.918,0.431) (0.930,0.454) (0.941,0.478) (0.952,0.500) (0.963,0.522) (0.974,0.544) (0.985,0.565) (0.996,0.586) (1.007,0.606) (1.018,0.625) (1.029,0.644) (1.040,0.663) (1.051,0.681) (1.062,0.699) (1.074,0.716) (1.085,0.733) (1.096,0.750) (1.107,0.766) (1.118,0.782) (1.129,0.797) (1.140,0.812) (1.140,0.812) (1.140,-0.335)};
 
-  % Foot of B_i
-  \fill[bR] (0,0) circle (2pt);
+  % spikes, one tick per firing, coloured by which neuron fired
+  \draw[bR, line width=1.2pt] (-0.300,-0.49) -- (-0.300,-0.58);
+  \draw[bB, line width=1.2pt] (-0.012,-0.49) -- (-0.012,-0.58);
+  \draw[bR, line width=1.2pt] (0.276,-0.49) -- (0.276,-0.58);
+  \draw[bB, line width=1.2pt] (0.564,-0.49) -- (0.564,-0.58);
+  \draw[bR, line width=1.2pt] (0.852,-0.49) -- (0.852,-0.58);
+  \draw[bB, line width=1.2pt] (1.140,-0.49) -- (1.140,-0.58);
 
-  % D_i arrow from origin toward foot
-  \draw[->, nv, line width=1pt] (0,-0.5) -- (0,-0.1);
-  \node[nv, font=\scriptsize, left=2pt] at (0,-0.3) {$\DD_i$};
-
-  % U_i arrow from foot along bound (rightward, in same direction as xi)
-  \draw[->, gG, line width=1pt] (0,0) -- (0.25,0);
-  \node[gG, font=\scriptsize, above=2pt] at (0.07,0.02) {$\vv{U}_i$};
-
-  % y on B_i (label below B_i, kept clear of B_j by sitting at small |y|)
-  \fill[nv] (0.463,0) circle (2.5pt);
-  \node[nv, font=\small, below=3pt] at (0.463,0) {$\yy$};
-
-  % xi brace -- moved further along pointing direction
-  \draw[gG, decorate, decoration={brace, amplitude=3pt, mirror, raise=4pt}]
-    (0,0) -- (0.463,0);
-  \node[gG, font=\small, below=12pt] at (0.23,0.04) {$\xxi$};
-
-  \node[nv, font=\footnotesize] at (0.2, -0.85) {$\yy = \alpha_i\DD_i + \vv{U}_i\xxi$};
+  \node[nv, font=\footnotesize] at (0.2, -0.85) {$V_k = \FF_k^\top\xx + \EE_k^\top\yy$};
 \end{scope}
 
-% (b) Spike
-\begin{scope}[shift={(3.5,3.0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(b) Spike};
+% (b) Readout
+\begin{scope}[shift={(2.309,0.000)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(b) Readout};
+
+  \draw[nv, line width=0.7pt] (-0.30,-0.45) -- (-0.30,0.95);
+  \draw[nv, line width=0.7pt] (-0.30,-0.45) -- (1.15,-0.45);
+
+  % the target the spikes are chasing
+  \draw[mu, dashed, line width=0.7pt] (-0.30,0.006) -- (1.15,0.006);
+  \draw[mu, dashed, line width=0.7pt] (-0.30,0.376) -- (1.15,0.376);
+  \node[mu, font=\scriptsize, right=1pt] at (1.15,0.006) {$x_1$};
+  \node[mu, font=\scriptsize, right=1pt] at (1.15,0.376) {$x_2$};
+
+  \draw[nv, line width=1pt] plot coordinates {(-0.300,-0.276) (-0.289,-0.282) (-0.278,-0.287) (-0.267,-0.292) (-0.256,-0.297) (-0.245,-0.302) (-0.234,-0.306) (-0.222,-0.311) (-0.211,-0.315) (-0.200,-0.320) (-0.189,-0.324) (-0.178,-0.328) (-0.167,-0.332) (-0.156,-0.336) (-0.145,-0.340) (-0.134,-0.344) (-0.123,-0.348) (-0.112,-0.351) (-0.101,-0.355) (-0.090,-0.358) (-0.078,-0.362) (-0.067,-0.365) (-0.056,-0.368) (-0.045,-0.371) (-0.034,-0.374) (-0.023,-0.377) (-0.012,-0.380) (-0.012,0.481) (-0.001,0.457) (0.010,0.434) (0.021,0.412) (0.032,0.390) (0.043,0.369) (0.054,0.348) (0.066,0.328) (0.077,0.308) (0.088,0.289) (0.099,0.270) (0.110,0.251) (0.121,0.233) (0.132,0.216) (0.143,0.199) (0.154,0.182) (0.165,0.166) (0.176,0.150) (0.187,0.134) (0.198,0.119) (0.210,0.104) (0.221,0.090) (0.232,0.076) (0.243,0.062) (0.254,0.049) (0.265,0.035) (0.276,0.023) (0.276,-0.276) (0.287,-0.282) (0.298,-0.287) (0.309,-0.292) (0.320,-0.297) (0.331,-0.302) (0.342,-0.306) (0.354,-0.311) (0.365,-0.315) (0.376,-0.320) (0.387,-0.324) (0.398,-0.328) (0.409,-0.332) (0.420,-0.336) (0.431,-0.340) (0.442,-0.344) (0.453,-0.348) (0.464,-0.351) (0.475,-0.355) (0.486,-0.358) (0.498,-0.362) (0.509,-0.365) (0.520,-0.368) (0.531,-0.371) (0.542,-0.374) (0.553,-0.377) (0.564,-0.380) (0.564,0.481) (0.575,0.457) (0.586,0.434) (0.597,0.412) (0.608,0.390) (0.619,0.369) (0.630,0.348) (0.642,0.328) (0.653,0.308) (0.664,0.289) (0.675,0.270) (0.686,0.251) (0.697,0.233) (0.708,0.216) (0.719,0.199) (0.730,0.182) (0.741,0.166) (0.752,0.150) (0.763,0.134) (0.774,0.119) (0.786,0.104) (0.797,0.090) (0.808,0.076) (0.819,0.062) (0.830,0.049) (0.841,0.035) (0.852,0.023) (0.852,-0.276) (0.863,-0.282) (0.874,-0.287) (0.885,-0.292) (0.896,-0.297) (0.907,-0.302) (0.918,-0.306) (0.930,-0.311) (0.941,-0.315) (0.952,-0.320) (0.963,-0.324) (0.974,-0.328) (0.985,-0.332) (0.996,-0.336) (1.007,-0.340) (1.018,-0.344) (1.029,-0.348) (1.040,-0.351) (1.051,-0.355) (1.062,-0.358) (1.074,-0.362) (1.085,-0.365) (1.096,-0.368) (1.107,-0.371) (1.118,-0.374) (1.129,-0.377) (1.140,-0.380) (1.140,0.481)};
+  \draw[nv, line width=1pt, dash pattern=on 2.2pt off 1.3pt] plot coordinates {(-0.300,0.760) (-0.289,0.730) (-0.278,0.700) (-0.267,0.672) (-0.256,0.644) (-0.245,0.616) (-0.234,0.590) (-0.222,0.563) (-0.211,0.538) (-0.200,0.513) (-0.189,0.489) (-0.178,0.465) (-0.167,0.442) (-0.156,0.420) (-0.145,0.398) (-0.134,0.376) (-0.123,0.355) (-0.112,0.335) (-0.101,0.315) (-0.090,0.295) (-0.078,0.276) (-0.067,0.258) (-0.056,0.240) (-0.045,0.222) (-0.034,0.205) (-0.023,0.188) (-0.012,0.171) (-0.012,0.323) (-0.001,0.303) (0.010,0.284) (0.021,0.265) (0.032,0.247) (0.043,0.229) (0.054,0.212) (0.066,0.195) (0.077,0.178) (0.088,0.162) (0.099,0.146) (0.110,0.131) (0.121,0.116) (0.132,0.101) (0.143,0.087) (0.154,0.073) (0.165,0.059) (0.176,0.046) (0.187,0.032) (0.198,0.020) (0.210,0.007) (0.221,-0.005) (0.232,-0.017) (0.243,-0.028) (0.254,-0.039) (0.265,-0.050) (0.276,-0.061) (0.276,0.760) (0.287,0.730) (0.298,0.700) (0.309,0.672) (0.320,0.644) (0.331,0.616) (0.342,0.590) (0.354,0.563) (0.365,0.538) (0.376,0.513) (0.387,0.489) (0.398,0.465) (0.409,0.442) (0.420,0.420) (0.431,0.398) (0.442,0.376) (0.453,0.355) (0.464,0.335) (0.475,0.315) (0.486,0.295) (0.498,0.276) (0.509,0.258) (0.520,0.240) (0.531,0.222) (0.542,0.205) (0.553,0.188) (0.564,0.171) (0.564,0.323) (0.575,0.303) (0.586,0.284) (0.597,0.265) (0.608,0.247) (0.619,0.229) (0.630,0.212) (0.642,0.195) (0.653,0.178) (0.664,0.162) (0.675,0.146) (0.686,0.131) (0.697,0.116) (0.708,0.101) (0.719,0.087) (0.730,0.073) (0.741,0.059) (0.752,0.046) (0.763,0.032) (0.774,0.020) (0.786,0.007) (0.797,-0.005) (0.808,-0.017) (0.819,-0.028) (0.830,-0.039) (0.841,-0.050) (0.852,-0.061) (0.852,0.760) (0.863,0.730) (0.874,0.700) (0.885,0.672) (0.896,0.644) (0.907,0.616) (0.918,0.590) (0.930,0.563) (0.941,0.538) (0.952,0.513) (0.963,0.489) (0.974,0.465) (0.985,0.442) (0.996,0.420) (1.007,0.398) (1.018,0.376) (1.029,0.355) (1.040,0.335) (1.051,0.315) (1.062,0.295) (1.074,0.276) (1.085,0.258) (1.096,0.240) (1.107,0.222) (1.118,0.205) (1.129,0.188) (1.140,0.171) (1.140,0.323)};
+
+  \node[nv, font=\scriptsize] at (0.309,0.802) {$y_2$};
+  \node[nv, font=\scriptsize] at (0.309,-0.420) {$y_1$};
+
+  \node[nv, font=\footnotesize] at (0.2, -0.85)
+    {$\dot{\yy}=-\lambda\yy+\vv{D}\vv{s}(t)$};
+\end{scope}
+
+% (c) Setup
+\begin{scope}[shift={(4.618,0.000)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(c) Setup};
 
   \draw[bR, line width=1.5pt] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\small, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
+  \node[bR, font=\small, above=1pt] at (1.00,0) {$\mathcal{B}_i$};
+  \draw[bB, line width=1.5pt] (-0.40,1.193) -- (0.606,-0.55);
+  \node[bB, font=\small, right=1pt] at (-0.33,1.06) {$\mathcal{B}_j$};
+
+  % Origin
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
+  \node[nv, font=\scriptsize, left=2pt] at (0.000,-0.500) {$\vv{0}$};
+
+  % Foot of B_i, at alpha_i E_i
+  \draw[bR, line width=1.1pt, fill=white] (0.000,0.000) circle (2.2pt);
+
+  % alpha_i E_i: origin to foot. alpha_i < 0, so it runs against E_i.
+  \draw[->, nv, line width=1pt] (0,-0.5) -- (0,-0.1);
+  \node[nv, font=\scriptsize, left=2pt] at (0,-0.30) {$\alpha_i\EE_i$};
+
+  % the bound's normal is the encoder; parked at the far end of B_i,
+  % which is the only part of this panel with room for it
+  \draw[->, bR, line width=0.9pt] (1.06,0) -- (1.06,-0.26);
+  \node[bR, font=\scriptsize, right=1pt] at (1.06,-0.16) {$\EE_i$};
+
+  % U_i along the bound, in the direction xi increases
+  \draw[->, gG, line width=1pt] (0,0) -- (0.25,0);
+  \node[gG, font=\scriptsize, above=2pt] at (0.19,0.02) {$\vv{U}_i$};
+
+  \fill[bR] (0.596,-0.000) circle (2.5pt);
+  \node[bR, font=\small, above=3pt] at (0.596,-0.000) {$\yy$};
+
+  \draw[gG, decorate, decoration={brace, amplitude=3pt, mirror, raise=4pt}]
+    (0,0) -- (0.596,-0.000);
+  \node[gG, font=\small, below=12pt] at (0.298,0.04) {$\xxi$};
+
+  \node[nv, font=\footnotesize] at (0.2, -0.85) {$\yy = \alpha_i\EE_i + \vv{U}_i\xxi$};
+\end{scope}
+
+% (d) Spike
+\begin{scope}[shift={(6.927,0.000)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(d) Spike};
+
+  \draw[bR, line width=1.5pt] (-0.5,0) -- (1.2,0);
+
   \draw[bB, line width=0.8pt, opacity=0.4] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\footnotesize, opacity=0.6, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
 
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, left=2pt] at (0,-0.5) {$\vv{0}$};
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
 
-  \fill[mu] (0.463,0) circle (1.8pt);
+  \fill[mu] (0.596,-0.000) circle (1.8pt);
 
-  \fill[ac] (0.463,1.0) circle (2.5pt);
-  \node[ac, font=\small, right=3pt] at (0.463,1.0) {$\yy^+$};
+  \fill[ac] (0.254,0.940) circle (2.5pt);
+  \node[ac, font=\small, above left=0pt] at (0.254,0.940) {$\yy^+$};
 
-  \draw[->, ac, line width=1.8pt] (0.463,0.08) -- (0.463,0.92);
-  \node[ac, font=\small, right=1pt] at (0.463,0.5) {$+\DD_i$};
+  % the jump is NOT perpendicular to its own bound: E_i and D_i differ
+  \draw[->, bR, line width=1.8pt] (0.569,0.075) -- (0.281,0.865);
+  \node[bR, font=\small, right=2pt] at (0.425,0.470) {$+\DD_i$};
 
   \node[nv, font=\footnotesize] at (0.2, -0.85) {$\yy^+ = \yy + \DD_i$};
 \end{scope}
 
-% (c) Decay
-\begin{scope}[shift={(7.0,3.0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(c) Decay};
+% (e) Decay
+\begin{scope}[shift={(0.000,-2.803)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(e) Decay};
 
   \draw[bR, line width=0.8pt, opacity=0.4] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\footnotesize, opacity=0.6, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
+
   \draw[bB, line width=1.5pt] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\small, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
 
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, below=2pt] at (0,-0.5) {$\vv{0}$};
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
 
-  \fill[ac] (0.463,1.0) circle (2.5pt);
-  \node[ac, font=\small, above right=2pt] at (0.463,1.0) {$\yy^+$};
+  \fill[ac] (0.254,0.940) circle (2.5pt);
+  \node[ac, font=\small, above left=0pt] at (0.254,0.940) {$\yy^+$};
 
-  % Decay arrow y+ -> y'_j
-  \draw[->, ac, line width=1.5pt] (0.463,0.95) -- (0.225,0.18);
+  % decay runs straight at the origin, so the winner and the loser
+  % both sit on this one ray
+  \draw[->, ac, line width=1.5pt] (0.245,0.890) -- (0.145,0.325);
+  \draw[mu, dashed, line width=0.5pt] (0.135,0.266) -- (0.078,-0.056);
 
-  % Dashed continuation toward origin
-  \draw[mu, dashed, line width=0.5pt] (0.201,0.151) -- (0.05,-0.34);
+  \fill[bB] (0.135,0.266) circle (2.5pt);
+  \node[bB, font=\small, right=3pt] at (0.135,0.266) {$\yy'_j$};
 
-  \fill[bB] (0.201,0.151) circle (2.5pt);
-  \node[bB, font=\small, left=3pt] at (0.18,0.18) {$\yy'_j$};
+  \fill[bR, opacity=0.5] (0.088,-0.000) circle (1.5pt);
+  \node[bR, opacity=0.7, font=\scriptsize, below left=0pt] at (0.088,-0.000) {$\yy'_i$};
 
-  \fill[bR, opacity=0.5] (0.154,0) circle (1.5pt);
-  \node[bR, opacity=0.7, font=\scriptsize, below left=0pt] at (0.158,-0.02) {$\yy'_i$};
-
-  \node[nv, font=\footnotesize, anchor=east] at (-0.5, 0.6) {$c_j > c_i$};
+  \node[nv, font=\footnotesize, anchor=west, fill=white, inner sep=1pt]
+    at (-0.48, 0.62) {$c_j > c_i$};
   \node[nv, font=\footnotesize] at (0.2, -0.85) {$\yy' = c_j\yy^+$};
 \end{scope}
 
-% (d) Choose — competing candidates, argmax wins
-\begin{scope}[shift={(0,0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(d) Choose};
+% (f) Choose
+\begin{scope}[shift={(2.309,-2.803)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(f) Choose};
 
   \draw[bR, line width=1.5pt] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\small, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
+
   \draw[bB, line width=1.5pt] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\small, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
 
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, below=2pt] at (0,-0.5) {$\vv{0}$};
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
 
-  % y+
-  \fill[ac] (0.463,1.0) circle (2pt);
-  \node[ac, font=\small, right=3pt] at (0.463,1.0) {$\yy^+$};
+  \fill[ac] (0.254,0.940) circle (2pt);
+  \node[ac, font=\small, above left=0pt] at (0.254,0.940) {$\yy^+$};
 
-  % Decay ray: solid to winner, dashed beyond
-  \draw[->, ac, line width=1.2pt] (0.463,0.94) -- (0.225,0.18);
-  \draw[ac, dashed, line width=0.8pt, opacity=0.5] (0.225,0.18) -- (0.154,0);
+  % solid as far as the winner, dashed on to the one it beat
+  \draw[->, ac, line width=1.2pt] (0.245,0.890) -- (0.145,0.325);
+  \draw[ac, dashed, line width=0.8pt, opacity=0.5] (0.135,0.266) -- (0.088,-0.000);
 
-  % Winner on B_j
-  \fill[bB] (0.201,0.151) circle (3pt);
-  \node[bB, font=\small, above right=2pt] at (0.201,0.151) {$\yy'_j$};
+  \fill[bB] (0.135,0.266) circle (3pt);
+  \node[bB, font=\small, right=3pt] at (0.135,0.266) {$\yy'_j$};
 
-  % Loser on B_i
-  \fill[bR, opacity=0.5] (0.154,0) circle (2pt);
-  \node[bR, font=\scriptsize, opacity=0.7, below=2pt] at (0.154,-0.02) {$\yy'_i$};
+  \fill[bR, opacity=0.5] (0.088,-0.000) circle (2pt);
+  \node[bR, font=\scriptsize, opacity=0.7, below=2pt] at (0.088,-0.000) {$\yy'_i$};
 
   \node[nv, font=\footnotesize, align=center] at (0.25, -0.90)
-    {$j^* = \arg\max_k\, c_k$,\quad $c_k=\dfrac{\alpha_k}{\DD_k^\top\yy^+}$};
+    {$j^* = \arg\max_k\, c_k$};
 \end{scope}
 
-% (e) Land
-\begin{scope}[shift={(3.5,0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(e) Land};
+% (g) Land
+\begin{scope}[shift={(4.618,-2.803)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(g) Land};
 
   \draw[bR, line width=0.8pt, opacity=0.4] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\footnotesize, opacity=0.6, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
+
   \draw[bB, line width=1.5pt] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\small, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
 
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, below=2pt] at (0,-0.5) {$\vv{0}$};
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
 
-  % Foot of B_j (perpendicular from origin)
-  \fill[bB] (0.433,-0.25) circle (2pt);
+  % Foot of B_j, at alpha_j E_j
+  \draw[bB, line width=1.1pt, fill=white] (0.433,-0.250) circle (2.2pt);
 
-  \fill[bB] (0.201,0.151) circle (2.5pt);
-  \node[bB, font=\small, above right=2pt] at (0.201,0.151) {$\yy'$};
+  \fill[bB] (0.135,0.266) circle (2.5pt);
+  \node[bB, font=\small, below left=0pt] at (0.135,0.266) {$\yy'$};
 
   \draw[gG, decorate, decoration={brace, amplitude=3pt, mirror, raise=6pt}]
-    (0.433,-0.25) -- (0.201,0.151);
-  \node[gG, font=\small] at (0.58,0.20) {$\xxi'$};
+    (0.433,-0.250) -- (0.135,0.266);
+  \node[gG, font=\small] at (0.492,0.128) {$\xxi'$};
 
   \node[nv, font=\footnotesize] at (0.2, -0.85) {$\xxi' = \vv{U}_j^\top\yy'$};
 \end{scope}
 
-% (f) Compose — show FULL period-2 trajectory
-\begin{scope}[shift={(7.0,0)}]
-  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(f) Compose};
+% (h) Compose
+\begin{scope}[shift={(6.927,-2.803)}]
+  \node[font=\Large\bfseries, nv] at (0.35, 1.4) {(h) Compose};
 
   \draw[bR, line width=1.0pt, opacity=0.4] (-0.5,0) -- (1.2,0);
-  \node[bR, font=\footnotesize, opacity=0.6, right=3pt] at (1.2,0) {$\mathcal{B}_i$};
+
   \draw[bB, line width=1.0pt, opacity=0.4] (-0.40,1.193) -- (0.606,-0.55);
-  \node[bB, font=\footnotesize, opacity=0.6, right=3pt] at (0.606,-0.55) {$\mathcal{B}_j$};
 
-  \fill[nv] (0,-0.5) circle (1.5pt);
-  \node[nv, font=\scriptsize, below=2pt] at (0,-0.5) {$\vv{0}$};
+  \fill[nv] (0.000,-0.500) circle (1.5pt);
 
-  % First spike: y at (0.463, 0) -> y+ at (0.463, 1.0)
-  \fill[bR] (0.463,0) circle (2.5pt);
-  \node[bR, font=\small, below right=2pt] at (0.463,0) {$\yy$};
-  \draw[->, ac, line width=1pt, opacity=0.7] (0.463,0.06) -- (0.463,0.94);
+  % the full period: spike by i, decay, spike by j, decay back to the start
+  \draw[->, bR, line width=1pt, opacity=0.8] (0.575,0.056) -- (0.278,0.874);
+  \draw[->, ac, line width=1pt, opacity=0.7] (0.245,0.890) -- (0.145,0.325);
+  \draw[->, bB, line width=1pt, opacity=0.8] (0.194,0.276) -- (1.051,0.428);
+  \draw[->, ac, line width=1pt, opacity=0.7] (1.082,0.408) -- (0.642,0.039);
 
-  % y+
-  \fill[ac, opacity=0.6] (0.463,1.0) circle (1.8pt);
-
-  % First decay: y+ -> y'_j on B_j at (0.201, 0.151)
-  \draw[->, ac, line width=1pt, opacity=0.7] (0.463,0.95) -- (0.225,0.18);
-
-  % y' on B_j
-  \fill[bB] (0.201,0.151) circle (2.5pt);
-  \node[bB, font=\small, left=3pt] at (0.18,0.18) {$\yy'$};
-
-  % Second spike: y' -> y'+ = y' + D_j = (0.201 + 0.866, 0.151 + 0.5) = (1.067, 0.651)
-  \draw[->, ac, line width=1pt, opacity=0.7] (0.235,0.18) -- (1.043,0.629);
-
-  % y'+
-  \fill[ac, opacity=0.6] (1.067,0.651) circle (1.8pt);
-  \node[ac, font=\scriptsize, opacity=0.8, above right=1pt] at (1.07,0.65) {$\yy'^+$};
-
-  % Second decay: y'+ -> y'' at (0.463, 0) -- BACK TO START
-  \draw[->, ac, line width=1pt, opacity=0.7] (1.043,0.628) -- (0.480,0.020);
+  % the states, over the path, so no arrowhead covers the point it reaches
+  \fill[ac, opacity=0.6] (0.254,0.940) circle (1.8pt);
+  \fill[ac, opacity=0.6] (1.120,0.440) circle (1.8pt);
+  \fill[bR] (0.596,-0.000) circle (2.5pt);
+  \fill[bB] (0.135,0.266) circle (2.5pt);
+  \node[bR, font=\small, below right=2pt] at (0.596,-0.000) {$\yy$};
+  \node[bB, font=\small, below left=0pt] at (0.135,0.266) {$\yy'$};
+  \node[ac, font=\scriptsize, opacity=0.8, above right=1pt] at (1.120,0.440) {$\yy'^+$};
 
   \node[nv, font=\footnotesize] at (0.2, -0.85) {$\vv{M}_\sigma = \vv{M}_{i\leftarrow j}\vv{M}_{j\leftarrow i}$};
 \end{scope}
-
 \end{tikzpicture}
 \end{document}
