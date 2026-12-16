@@ -8,7 +8,7 @@ makes the alignment automatic: one figure, one top edge, one call to panel_label
 
 (a),(b) admissibility margin m(alpha_1, alpha_2) for a short and a long target word, sharing
         one diverging colorbar centred on m = 0.
-(c)     the largest attainable margin against network size K.
+(c)     the largest attainable margin against network size N.
 """
 
 import os
@@ -33,10 +33,10 @@ WORDS = [
     ([0, 0, 1, 0, 0, 0, 1], r'Long ($L=7$)'),
 ]
 
-# measured maximum margin per K (permutation words, simplex decoders; Appendix C)
-K_OK = np.array([2, 3, 4, 5, 6])
+# measured maximum margin per N (permutation words, simplex decoders; Appendix C)
+N_OK = np.array([2, 3, 4, 5, 6])
 M_OK = np.array([0.12, 0.039, 0.017, 0.008, 0.005])
-K_FAIL = np.array([7, 8])          # solver returns m <= 0
+N_FAIL = np.array([7, 8])          # solver returns m <= 0
 
 VMAX, VMIN = 0.08, -0.04           # round limits so the colorbar ticks read cleanly
 FS_PANEL, FS_AXIS, FS_TICK = 26, 26, 20
@@ -91,12 +91,12 @@ cbar.set_ticklabels(['%.2f' % VMIN, '0', '%.2f' % VMAX])
 cbar.ax.tick_params(labelsize=FS_TICK)
 cax.set_title(r'$m$', fontsize=FS_AXIS, pad=12)
 
-ax_c.semilogy(K_OK, M_OK, 'o-', color=style.COLORS['accent'], lw=1.6, ms=9,
+ax_c.semilogy(N_OK, M_OK, 'o-', color=style.COLORS['accent'], lw=1.6, ms=9,
               label='solver succeeds')
 ax_c.axvspan(6.5, 8.5, alpha=0.10, color=style.COLORS['red'])
-ax_c.scatter(K_FAIL, [5e-4] * len(K_FAIL), marker='s', color=style.COLORS['red'], s=80,
+ax_c.scatter(N_FAIL, [5e-4] * len(N_FAIL), marker='s', color=style.COLORS['red'], s=80,
              label=r'infeasible ($m\leq 0$)')
-ax_c.set_xlabel(r'number of neurons $K$', fontsize=FS_AXIS)
+ax_c.set_xlabel(r'number of neurons $N$', fontsize=FS_AXIS)
 ax_c.set_ylabel(r'$m^*$', rotation=0, labelpad=20, fontsize=FS_AXIS + 2)
 ax_c.set_xticks([2, 3, 4, 5, 6, 7, 8])
 ax_c.set_xlim(1.5, 8.5)
