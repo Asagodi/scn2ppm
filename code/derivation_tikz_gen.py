@@ -17,6 +17,7 @@ horizontal line Y2 = 0, the origin sits at (0,-0.5), B_j runs through
 Only the orbit and the jump directions move.
 """
 import io
+import os
 
 import numpy as np
 
@@ -25,7 +26,8 @@ ALPHA = -0.5
 T_THR = 0.5
 E_ANG = (270.0, 210.0)        # encoders: normals of B_i and B_j
 TURN = (20.0, -20.0)          # decoders turned off -E by this much
-OUT = r"C:\Users\abel_\Documents\Lab\Projects\scn_symbolic\scn2ppm\code\derivation_tikz.tex"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   "derivation_tikz.tex")
 
 NS = 26                       # trace samples per inter-spike interval
 T0, DT = -0.300, 0.288        # drawing-time of the first spike, and the gap
