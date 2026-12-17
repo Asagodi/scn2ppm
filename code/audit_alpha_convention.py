@@ -1,6 +1,6 @@
 """Scope the alpha-sign migration: every figure, its generator, its alpha values.
 
-Searches both source trees (scn2ppm/code and scn_bundle/code), because the
+Searches both source trees (scn2ppm/code and poster_dde2026/code), because the
 manuscript draws figures from both. Reports, per figure:
   - the generator, or "none" when no script writes it
 
@@ -17,7 +17,7 @@ import io, os, re, glob
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "..", ".."))
 TREES = [("scn2ppm", os.path.join(ROOT, "scn2ppm", "code")),
-         ("scn_bundle", os.path.join(ROOT, "scn_bundle", "code"))]
+         ("poster_dde2026", os.path.join(ROOT, "poster_dde2026", "code"))]
 TEX = [os.path.join(ROOT, "overleaf", "scn_paper_main.tex"),
        os.path.join(ROOT, "overleaf", "scn_appendices.tex")]
 

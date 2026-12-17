@@ -114,7 +114,7 @@ def chirality_pair():
 
 
 # ───────────────────── panel (b): the mu_1 = mu_2 orbit family ─────────────────────
-# These parameters used to be read out of scn_bundle/extras, a directory that
+# These parameters used to be read out of the poster bundle, a directory that
 # is not under version control, which made this figure depend on a tree that
 # could vanish. The file now lives here, beside the script that reads it.
 PARAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
