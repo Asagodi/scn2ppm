@@ -114,9 +114,12 @@ def chirality_pair():
 
 
 # ───────────────────── panel (b): the mu_1 = mu_2 orbit family ─────────────────────
-BUNDLE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                      '..', '..', 'scn_bundle', 'extras', '_period3_ca_params.json')
-P = json.load(open(os.path.normpath(BUNDLE), encoding='utf-8'))
+# These parameters used to be read out of scn_bundle/extras, a directory that
+# is not under version control, which made this figure depend on a tree that
+# could vanish. The file now lives here, beside the script that reads it.
+PARAMS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                      'period3_ca_params.json')
+P = json.load(open(os.path.normpath(PARAMS), encoding='utf-8'))
 ANG, AL_B, WORD_B = P['angles'], np.array(P['alphas']), P['word']
 D_B = np.array([[np.sin(ANG[2 * i + 1]) * np.cos(ANG[2 * i]),
                  np.sin(ANG[2 * i + 1]) * np.sin(ANG[2 * i]),
