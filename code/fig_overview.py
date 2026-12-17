@@ -16,7 +16,7 @@ _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib.pyplot as plt
 from fractions import Fraction
-from scn import (make_2d_system, step, eigenvector_orbit, first_return_B1,
+from scn import (make_2d_system, to_internal, step, eigenvector_orbit, first_return_B1,
                  get_firing_ratios, dist_to_limit_cycle, simulate, find_period)
 import style
 
@@ -50,17 +50,17 @@ def bound_labels(ax):
 
 
 # ── Parameters ──
-# Matches interactive reference media/check/devil_slider.html on alpha_1=1
+# Matches interactive reference media/check/devil_slider.html on |alpha_1|=1
 # (first-frame isolated-D1 ISI T = ln(1+1/alpha_1) = ln 2 = 0.693 tau) and
-# alpha_2 sweep window [0.25, 1.0]. THETA1 is the decoder-1 orientation
+# alpha_2 sweep window [-1.0, -0.25]. THETA1 is the decoder-1 orientation
 # angle; it rotates panels (a)-(b) rigidly and has NO effect on the
 # staircase rho(alpha_2), which depends only on psi and alpha_1.
 PSI = 0.4 * np.pi
 THETA1 = 0.25
-A1, A2 = 1.0, 0.49
+A1, A2 = -1.0, -0.49          # manuscript convention: alpha < 0
 WORD = [0, 0, 1, 0, 0, 0, 1]
 
-sys = make_2d_system(THETA1, PSI, A1, A2)
+sys = make_2d_system(THETA1, PSI, *to_internal([A1, A2]))
 DS, ES = sys['DS'], sys['ES']
 orbit, ev, xi_star = eigenvector_orbit(WORD, sys)
 ext = 3.5
@@ -271,7 +271,7 @@ _code_dir = os.path.dirname(os.path.abspath(__file__))
 _cache_path = os.path.join(_code_dir, '.cache_staircase.npz')
 _force_recompute = ('--recompute' in _sys.argv) or (os.environ.get('SCN_RECOMPUTE') == '1')
 
-_a2_range_target = np.linspace(0.25, 1.0, 750)   # matches devil_slider.html grid
+_a2_range_target = np.linspace(-1.0, -0.25, 750)  # matches devil_slider.html grid
 _cache_hit = False
 if not _force_recompute and os.path.exists(_cache_path):
     _d = np.load(_cache_path)
@@ -292,7 +292,7 @@ if not _cache_hit:
     rho_vals = []
     period_vals = []
     for a2_ in a2_range:
-        sys_tmp = make_2d_system(THETA1, PSI, A1, a2_)
+        sys_tmp = make_2d_system(THETA1, PSI, *to_internal([A1, a2_]))
         ratios, word = get_firing_ratios(sys_tmp)
         rho_vals.append(ratios[1])
         period_vals.append(len(word))
@@ -341,8 +341,8 @@ ax.plot(A2, 2/7, ls='none', marker='v', color=style.COLORS['red'], ms=14,
         markeredgecolor='white', markeredgewidth=1.0, zorder=10,
         label=r'$\rho=2/7$')
 ax.set_xlabel(r'Drive $\alpha_2$'); ax.set_ylabel(r'Firing ratio $\rho$')
-ax.set_xlim(0.25, 1); ax.set_ylim(-0.02, 0.55)
-ax.set_xticks([0.5, 1]); ax.set_yticks([0, 0.25, 0.5])
+ax.set_xlim(-1, -0.25); ax.set_ylim(-0.02, 0.55)
+ax.set_xticks([-1, -0.5]); ax.set_yticks([0, 0.25, 0.5])
 ax.xaxis.set_major_formatter(_nice); ax.yaxis.set_major_formatter(_nice)
 leg = ax.legend(fontsize=25, loc='lower right', frameon=False,
                 handletextpad=0.4, borderaxespad=0.2)
@@ -397,9 +397,9 @@ ax.plot(a2_range, n2_vals, color=style.NEURON_COLORS[1], lw=1.3, alpha=0.85,
 ax.axvline(A2, color=style.COLORS['red'], ls=':', lw=1.0, alpha=0.7)
 ax.set_xlabel(r'Drive $\alpha_2$')
 ax.set_ylabel('Spikes per period')
-ax.set_xlim(0.25, 1)
+ax.set_xlim(-1, -0.25)
 ax.set_ylim(0, 47)
-ax.set_xticks([0.5, 1])
+ax.set_xticks([-1, -0.5])
 ax.xaxis.set_major_formatter(_nice)
 ax.set_yticks([0, 20, 40])
 # n_1 directly above n_2 in the right column, with L beside n_1. A legend

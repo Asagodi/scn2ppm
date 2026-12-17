@@ -58,6 +58,10 @@ def projector(axis, ref):
 
 # ─────────────────────────── panel (a): chirality pair ───────────────────────────
 def make_symmetric(alpha, cos_psi=0.507):
+    """alpha is given in the manuscript's convention (alpha < 0) and
+    flipped here, because this script builds the system dict itself
+    rather than going through scn's constructors."""
+    alpha = -alpha
     axis = np.array([1, 1, 1]) / np.sqrt(3)
     ct = np.sqrt((1 - cos_psi) / 1.5)
     st = np.sqrt(1 - ct ** 2)
@@ -69,7 +73,7 @@ def make_symmetric(alpha, cos_psi=0.507):
     return {'DS': DS, 'ES': [frame_of(d) for d in DS], 'alphas': [alpha] * 3, 'K': 3, 'N': 3}
 
 
-SYS_A = make_symmetric(0.7)
+SYS_A = make_symmetric(-0.7)   # manuscript convention
 
 
 def orbit_from(bi0, xi0, n_warm=2000, n_keep=9):

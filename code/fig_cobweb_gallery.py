@@ -8,21 +8,21 @@ import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib.pyplot as plt
 from fractions import Fraction
-from scn import make_2d_system, first_return_B1, get_firing_ratios
+from scn import make_2d_system, to_internal, first_return_B1, get_firing_ratios
 import style
 
 style.setup()
 
-PSI = 0.4 * np.pi; THETA1 = 0.25; A1 = 1.0
+PSI = 0.4 * np.pi; THETA1 = 0.25; A1 = -1.0     # manuscript convention
 
 # One alpha_2 per distinct plateau
-A2_VALS = [0.20, 0.335, 0.38, 0.45, 0.49, 0.60, 0.73, 0.80]
+A2_VALS = [-0.80, -0.73, -0.60, -0.49, -0.45, -0.38, -0.335, -0.20]
 
 fig, axes = plt.subplots(2, 4, figsize=(16, 8.5))
 
 for idx, a2 in enumerate(A2_VALS):
     ax = axes[idx // 4][idx % 4]
-    sys = make_2d_system(THETA1, PSI, A1, a2)
+    sys = make_2d_system(THETA1, PSI, *to_internal([A1, a2]))
 
     ratios, word = get_firing_ratios(sys)
     rho = ratios[1]

@@ -21,7 +21,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
 
-from scn import make_2d_system, admissibility_margin
+from scn import make_2d_system, to_internal, admissibility_margin
 import style
 
 style.setup()
@@ -42,15 +42,17 @@ VMAX, VMIN = 0.08, -0.04           # round limits so the colorbar ticks read cle
 FS_PANEL, FS_AXIS, FS_TICK = 26, 26, 20
 
 n_grid = 150
-a1_range = np.linspace(0.1, 2.5, n_grid)
-a2_range = np.linspace(0.1, 2.5, n_grid)
+# Manuscript convention: the drives are effective thresholds, alpha < 0.
+a1_range = np.linspace(-2.5, -0.1, n_grid)
+a2_range = np.linspace(-2.5, -0.1, n_grid)
 
 grids = []
 for word, _ in WORDS:
     g = np.full((n_grid, n_grid), np.nan)
     for i, a1 in enumerate(a1_range):
         for j, a2 in enumerate(a2_range):
-            g[j, i] = admissibility_margin(word, make_2d_system(THETA1, PSI, a1, a2))
+            g[j, i] = admissibility_margin(
+                word, make_2d_system(THETA1, PSI, *to_internal([a1, a2])))
     grids.append(g)
     if np.any(g > 0):
         print('%-26s max margin = %.4f' % (str(word), float(np.nanmax(g[g > 0]))))
@@ -78,8 +80,8 @@ for ax, grid, (word, subtitle), letter in zip((ax_a, ax_b), grids, WORDS, 'ab'):
         ax.plot(a1_range[ok[1][best]], a2_range[ok[0][best]], marker='o', color='k',
                 ms=9, markeredgecolor='white', markeredgewidth=1.0, zorder=10)
     ax.set_xlabel(r'$\alpha_1$', fontsize=FS_AXIS)
-    ax.set_xticks([0, 1, 2])
-    ax.set_yticks([0, 1, 2])
+    ax.set_xticks([-2, -1, 0])
+    ax.set_yticks([-2, -1, 0])
     ax.tick_params(labelsize=FS_TICK)
     style.panel_label(ax, letter, subtitle=subtitle, fontsize=FS_PANEL, y=1.02)
 ax_a.set_ylabel(r'$\alpha_2$', fontsize=FS_AXIS)

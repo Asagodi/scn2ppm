@@ -24,14 +24,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 
-from scn import make_2d_system, get_firing_ratios
+from scn import make_2d_system, to_internal, get_firing_ratios
 import style
 
 style.setup()   # CMU font + rcParams inherited from style.py
 
 THETA1 = 0.25
 PSI = 0.4 * np.pi
-ALPHA1 = 1.0
+ALPHA1 = -1.0                 # manuscript convention: alpha < 0
 INV_PI = 1.0 / np.pi
 
 # ------------------------------------------------------------------
@@ -80,7 +80,7 @@ CF_CONVERGENTS = {(1, 3), (7, 22), (106, 333), (113, 355)}
 
 
 def firing_ratio(a2, n_warm=600, n_word=600):
-    s = make_2d_system(THETA1, PSI, ALPHA1, a2)
+    s = make_2d_system(THETA1, PSI, *to_internal([ALPHA1, a2]))
     ratios, _ = get_firing_ratios(s, n_transient=n_warm, n_record=n_word)
     return ratios[1]
 
@@ -111,7 +111,7 @@ fig, axs = plt.subplots(1, 3, figsize=(10.5, 3.3),
 
 # --- Panel A: staircase chunk with CF convergents marked (no labels; see caption) ---
 ax = axs[0]
-alphas_plot = np.linspace(0.30, 0.65, 700)
+alphas_plot = np.linspace(-0.65, -0.30, 700)
 rhos_plot = np.array([firing_ratio(a) for a in alphas_plot])
 ax.plot(alphas_plot, rhos_plot, color=style.COLORS['dark'], lw=0.8)
 ax.axhline(INV_PI, color=style.COLORS['red'], lw=0.9, ls=':', alpha=0.7)
@@ -123,7 +123,7 @@ for p, q, a in centers_mpf:
 
 ax.set_xlabel(r'$\alpha_2$', fontsize=17)
 ax.set_ylabel(r'$\rho$', fontsize=17)
-ax.set_xlim(0.30, 0.65)
+ax.set_xlim(-0.65, -0.30)
 ax.set_ylim(-0.01, 0.55)
 ax.tick_params(labelsize=13)
 

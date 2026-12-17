@@ -15,15 +15,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib.pyplot as plt
 
-from scn import make_3d_symmetric_system, step, find_period
+from scn import make_3d_symmetric_system, to_internal, step, find_period
 
 import style
 
 style.setup()   # CMU font, text.usetex=True (needed for \boldsymbol)
 
 # ---- Reference system + target word ----
-ALPHAS = [1.0, 0.9, 0.7]
-sys_base = make_3d_symmetric_system(ALPHAS)
+ALPHAS = [-1.0, -0.9, -0.7]        # manuscript convention: alpha < 0
+sys_base = make_3d_symmetric_system(to_internal(ALPHAS))
 DS_base = [d.copy() for d in sys_base['DS']]
 al_base = list(sys_base['alphas'])
 

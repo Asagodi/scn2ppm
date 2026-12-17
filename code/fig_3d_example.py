@@ -13,16 +13,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from matplotlib.lines import Line2D
-from scn import (make_3d_symmetric_system, step, eigenvector_orbit,
+from scn import (make_3d_symmetric_system, to_internal, step, eigenvector_orbit,
                  find_period, dist_to_limit_cycle, get_firing_ratios)
 import style
 
 style.setup()
 
-ALPHAS = [1.0, 0.9, 0.7]
+ALPHAS = [-1.0, -0.9, -0.7]        # manuscript convention: alpha < 0
 ELEV, AZIM = 70, 180  # near-top-down view: original; orbit reads as a planar cluster
 
-sys = make_3d_symmetric_system(ALPHAS)
+sys = make_3d_symmetric_system(to_internal(ALPHAS))
 DS, ES, al = sys['DS'], sys['ES'], sys['alphas']
 colors = style.NEURON_COLORS[:3]
 
@@ -101,16 +101,16 @@ for s in range(n_show):
     conv_ys.append(y); conv_bis.append(bi_conv)
     xi_conv, bi_conv = step(xi_conv, bi_conv, sys)
 for j in range(3):
-    dty = [DS[j]@y for y in conv_ys]
+    dty = [-(DS[j]@y) for y in conv_ys]
     ax2.plot(range(n_show), dty, color=colors[j], lw=1.2, alpha=0.70)
-    ax2.axhline(al[j], color=colors[j], ls='--', lw=0.9, alpha=0.55)
+    ax2.axhline(-al[j], color=colors[j], ls='--', lw=0.9, alpha=0.55)
 for s in range(n_show):
-    ax2.plot(s, DS[conv_bis[s]]@conv_ys[s], 'o', color=colors[conv_bis[s]], ms=5,
+    ax2.plot(s, -(DS[conv_bis[s]]@conv_ys[s]), 'o', color=colors[conv_bis[s]], ms=5,
              markeredgecolor='k', markeredgewidth=0.4, zorder=5)
 # Mark period boundary so reader sees the cycle repeats
 ax2.axvline(p-0.5, color='0.65', lw=0.7, ls=':', alpha=0.7, zorder=1)
-all_vals = [DS[j]@y for j in range(3) for y in conv_ys]
-ax2.set_xlabel('Step $n$'); ax2.set_ylabel('$\\mathbf{D}_j^\\top \\mathbf{y}$')
+all_vals = [-(DS[j]@y) for j in range(3) for y in conv_ys]
+ax2.set_xlabel('Step $n$'); ax2.set_ylabel('$\\mathbf{E}_j^\\top \\mathbf{y}$')
 ax2.set_xlim(-0.5, n_show-0.5); ax2.set_ylim(min(all_vals)-0.03, max(all_vals)+0.03)
 ax2.set_xticks([0, p, 2*p])
 ax2.text(-0.18, 1.06, '(b)', transform=ax2.transAxes,
@@ -145,11 +145,11 @@ ax3.text(-0.20, 1.06, '(c)', transform=ax3.transAxes,
 # ─── (d) Staircase with multistability ───
 ax4 = fig.add_subplot(224)
 print("Computing staircase...")
-a3_range = np.linspace(0.6, 1.4, 100)
+a3_range = np.linspace(-1.4, -0.6, 100)
 # Collect self-trap regions per neuron (which neuron is trapped at which alpha_3)
 self_trap_by_a3_neuron = {}  # (a3, neuron) tuple set
 for a3 in a3_range:
-    sys_tmp = make_3d_symmetric_system([1.0, 0.9, a3])
+    sys_tmp = make_3d_symmetric_system(to_internal([ALPHAS[0], ALPHAS[1], a3]))
     found = {}
     for trial in range(10):
         rng2 = np.random.RandomState(trial*13+7)
@@ -189,7 +189,7 @@ for j in range(3):
     ax4.plot(0.7, rhos_wp[j], '*', color=colors[j], ms=14,
              markeredgecolor='k', markeredgewidth=0.6, zorder=10)
 ax4.set_xlabel(r'Drive $\alpha_3$'); ax4.set_ylabel(r'Firing ratio $\rho_j$')
-ax4.set_xlim(0.6, 1.4)
+ax4.set_xlim(-1.4, -0.6)
 ax4.set_ylim(-0.02, 1.02)
 ax4.text(-0.20, 1.04, '(d)', transform=ax4.transAxes,
          fontsize=14, fontweight='bold', va='top', ha='left')

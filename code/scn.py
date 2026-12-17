@@ -11,10 +11,55 @@ Implements the piecewise projective map framework:
 - Forward simulation
 
 All figures in the paper use this module.
+
+SIGN CONVENTION. This module works internally with POSITIVE drives: a bound is
+{y : D_i.y = alpha_i} with alpha_i > 0, and the readout decays until some
+D_j.y falls to alpha_j from above. The manuscript writes the same dynamics
+with the encoder as the bound normal and NEGATIVE effective thresholds,
+{y : E_i.y = alpha_i} with alpha_i < 0, reached from below.
+
+The two are the same dynamics under
+
+    E := -D,    alpha := -alpha,    y and D unchanged,
+
+which leaves the readout, the post-spike readout, the decay factors, the
+tangent coordinate and the firing word untouched; see
+check_alpha_convention_equivalence.py, which verifies this step by step along
+real trajectories. So a figure's orbit in y-space is identical in both
+conventions and only alpha-parameterised plots mirror, which is why a
+staircase rising in the old alpha falls in the manuscript's.
+
+Scripts should declare drives as the manuscript does, alpha < 0, and convert
+at the boundary with to_internal() below. Do not pass positive drives around
+as if they were the manuscript's.
 """
 
 import numpy as np
 from typing import Optional
+
+
+def to_internal(alphas):
+    """Manuscript drives (alpha < 0) to this module's internal (alpha > 0).
+
+    The conversion is its own inverse. It rejects non-negative input, because
+    silently accepting it is exactly how the two conventions got mixed.
+    """
+    a = np.asarray(alphas, dtype=float)
+    if np.any(a >= 0):
+        raise ValueError(
+            'manuscript drives must be negative (effective thresholds); '
+            'got %s. Pass alpha < 0, or call this on the internal drives to '
+            'convert the other way.' % np.array2string(a, precision=4))
+    return (-a).tolist()
+
+
+def to_manuscript(alphas):
+    """This module's internal drives (alpha > 0) to the manuscript's."""
+    a = np.asarray(alphas, dtype=float)
+    if np.any(a <= 0):
+        raise ValueError('internal drives must be positive; got %s'
+                         % np.array2string(a, precision=4))
+    return (-a).tolist()
 
 
 # ═══════════════════════════════════════════════════════════════
