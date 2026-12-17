@@ -27,14 +27,22 @@ def read(p):
 
 
 # ---- figures the manuscript includes ---------------------------------------
+# Line by line, skipping commented-out includes. Scanning the whole file at
+# once counts figures that are not in the paper at all: the eight
+# staircase_examples pages are all behind a % and were reported for a while as
+# the paper's only figures without a generator, which they are not.
 inc = []
 for t in TEX:
-    for m in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}", read(t)):
-        n = m.group(1).split("/")[-1]
-        if not n.endswith(".pdf"):
-            n += ".pdf"
-        if n not in inc:
-            inc.append(n)
+    for line in read(t).split("\n"):
+        if line.lstrip().startswith("%"):
+            continue
+        body = re.split(r"(?<!\\)%", line)[0]        # drop trailing comments
+        for m in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}", body):
+            n = m.group(1).split("/")[-1]
+            if not n.endswith(".pdf"):
+                n += ".pdf"
+            if n not in inc:
+                inc.append(n)
 inc.sort()
 
 # ---- index every script by the figure stems it mentions ---------------------
